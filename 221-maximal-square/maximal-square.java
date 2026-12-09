@@ -2,36 +2,28 @@ class Solution {
     public int maximalSquare(char[][] matrix) {
         int n=matrix.length;
         int m=matrix[0].length;
-        int[][] dp=new int[n][m];
+        int max=0;
+        int[][]dp=new int[n][m];
+        for(int i=0;i<m;i++){
+            dp[0][i]=matrix[0][i]-'0';
+            max = Math.max(max, dp[0][i]);
+        }
         for(int i=0;i<n;i++){
             dp[i][0]=matrix[i][0]-'0';
+            max = Math.max(max, dp[i][0]);
+        }
+        for(int i=1;i<n;i++){
             for(int j=1;j<m;j++){
-                if(matrix[i][j]=='0'){
-                    dp[i][j]=0;
-                }
-                else{
-                    dp[i][j]=dp[i][j-1]+(matrix[i][j]-'0');
-                }
+                if (matrix[i][j] == '1') {
+                    dp[i][j]=Math.min(dp[i-1][j],Math.min(dp[i-1][j-1],dp[i][j-1]))+1;
+                    max=Math.max(max,dp[i][j]);}
             }
         }
-        int area=0;
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                if(dp[i][j]<=1){
-                    area=Math.max(area,dp[i][j]);
-                }
-                else{
-                    int k=i;
-                    int minWidth = Integer.MAX_VALUE;
-                    while(k>=0 && dp[k][j]>=1){
-                        minWidth = Math.min(minWidth, dp[k][j]);
-                        int side = Math.min(i-k+1, minWidth);
-                        area=Math.max(area,side * side);
-                        //System.out.println(area+" "+k+" "+j+" "+i);
-                        k--;
-                    }
-                }
-            }
-        }return area;
+                System.out.print(dp[i][j]+" ");
+            }System.out.println();
+        }
+        return max*max;
     }
 }
