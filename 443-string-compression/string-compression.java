@@ -1,40 +1,36 @@
 class Solution {
     public int compress(char[] chars) {
+        if(chars.length<=1){
+            return chars.length;
+        }
         int i=0;
-        int j=1;
+        int j=i+1;
         int count=1;
-        //StringBuilder str=new StringBuilder();
         while(j<chars.length){
             if(chars[i]==chars[j]){
-                count++;
-                chars[j]=' ';
                 j++;
+                count++;
             }
             else{
-                if(count>1) {
-                    String str=Integer.toString(count);
-                    for (int k=0;k<str.length();k++) {
-                        chars[i+1+k] = str.charAt(k);
-                    }
-                }
+                i++;
+                if(count>1){
+                String str=Integer.toString(count);
+                for(int k=0;k<str.length();k++){
+                    chars[i++]=str.charAt(k);
+                }}
+                chars[i]=chars[j];
                 count=1;
-                i=j;j++;
+                j++;
             }
         }
-        if(count>1) {
+        if(count>1){
+            i++;
             String str=Integer.toString(count);
-            for (int k=0;k<str.length();k++) {
-                chars[i+1+k] = str.charAt(k);
+            for(int k=0;k<str.length();k++){
+                chars[i++]=str.charAt(k);
             }
         }
-        //System.out.print(str.toString());
-        int idx = 0;
-        for(int k = 0;k < chars.length;k++) {
-            if (chars[k]!=' ') {
-                chars[idx]=chars[k];
-                idx++;
-            }
-        }
-        return idx;
+        else{i++;}
+            return i;
     }
 }
