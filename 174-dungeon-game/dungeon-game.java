@@ -3,21 +3,17 @@ class Solution {
         int n=dungeon.length;
         int m=dungeon[0].length;
         int[][] dp=new int[n][m];
-        for(int i=n-1;i>=0;i--){
-            for(int j=m-1;j>=0;j--){
-                if(i==n-1 && j==m-1){
-                    dp[i][j]=Math.max(1,1-dungeon[i][j]);
-                }
-                else if(i==n-1){
-                    dp[i][j]=Math.max(1,dp[i][j+1]-dungeon[i][j]);
-                }
-                else if(j==m-1){
-                    dp[i][j]=Math.max(1,dp[i+1][j]-dungeon[i][j]);
-                }
-                else{
+        dp[n-1][m-1]=Math.max(1,1-dungeon[n-1][m-1]);
+        for(int i=n-2;i>=0;i--){
+            dp[i][m-1]=Math.max(1,dp[i+1][m-1]-dungeon[i][m-1]);
+        }
+        for(int i=m-2;i>=0;i--){
+            dp[n-1][i]=Math.max(1,dp[n-1][i+1]-dungeon[n-1][i]);
+        }
+        for(int i=n-2;i>=0;i--){
+            for(int j=m-2;j>=0;j--){
                     int min=Math.min(dp[i+1][j],dp[i][j+1]);
                     dp[i][j]=Math.max(1,min-dungeon[i][j]);
-                }
             }
         }
         return dp[0][0];
